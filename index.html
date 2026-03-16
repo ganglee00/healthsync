@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HealthSync — Fix Apple Health Chaos for Apple Watch + Oura Users</title>
+  <meta name="description" content="Stop dealing with duplicated workouts, conflicting calories, and corrupted health data. HealthSync fixes your Apple Health when you use both Apple Watch and Oura Ring.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0a0a0a;
+      color: #e5e5e5;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 60px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(99, 102, 241, 0.15);
+      color: #818cf8;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 800;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 20px;
+      letter-spacing: -0.03em;
+    }
+
+    h1 .highlight {
+      background: linear-gradient(135deg, #818cf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: #a3a3a3;
+      max-width: 560px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 16px 40px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 24px rgba(99, 102, 241, 0.3);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(99, 102, 241, 0.4);
+    }
+
+    .cta-note {
+      font-size: 13px;
+      color: #737373;
+      margin-top: 12px;
+    }
+
+    /* Problem Section */
+    .section {
+      padding: 60px 0;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #818cf8;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .section p {
+      color: #a3a3a3;
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+
+    /* Problem Cards */
+    .problem-grid {
+      display: grid;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .problem-card {
+      background: #141414;
+      border: 1px solid #262626;
+      border-radius: 16px;
+      padding: 28px;
+      transition: border-color 0.2s;
+    }
+
+    .problem-card:hover {
+      border-color: #404040;
+    }
+
+    .problem-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .problem-card h3 {
+      font-size: 17px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .problem-card p {
+      font-size: 14px;
+      color: #a3a3a3;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 40px 0;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 24px 16px;
+      background: #141414;
+      border: 1px solid #262626;
+      border-radius: 16px;
+    }
+
+    .stat-number {
+      font-size: 32px;
+      font-weight: 800;
+      color: #818cf8;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: #737373;
+      margin-top: 4px;
+    }
+
+    /* Solution */
+    .solution-list {
+      list-style: none;
+      margin-top: 24px;
+    }
+
+    .solution-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    .solution-list li:last-child {
+      border-bottom: none;
+    }
+
+    .check {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      background: rgba(99, 102, 241, 0.15);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #818cf8;
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    .solution-list h4 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .solution-list p {
+      font-size: 14px;
+      color: #a3a3a3;
+      margin: 0;
+    }
+
+    /* Testimonial / Quote */
+    .quote-section {
+      background: #141414;
+      border: 1px solid #262626;
+      border-radius: 16px;
+      padding: 32px;
+      margin: 40px 0;
+      position: relative;
+    }
+
+    .quote-section::before {
+      content: '"';
+      font-size: 64px;
+      color: #818cf8;
+      opacity: 0.3;
+      position: absolute;
+      top: 8px;
+      left: 24px;
+      line-height: 1;
+    }
+
+    .quote-text {
+      font-size: 16px;
+      color: #d4d4d4;
+      font-style: italic;
+      padding-left: 40px;
+      line-height: 1.7;
+    }
+
+    .quote-source {
+      font-size: 13px;
+      color: #737373;
+      margin-top: 12px;
+      padding-left: 40px;
+    }
+
+    /* Final CTA */
+    .final-cta {
+      text-align: center;
+      padding: 80px 0;
+    }
+
+    .final-cta h2 {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .final-cta p {
+      color: #a3a3a3;
+      font-size: 16px;
+      margin-bottom: 32px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      border-top: 1px solid #1a1a1a;
+      font-size: 13px;
+      color: #525252;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .hero { padding: 60px 0 40px; }
+      .stats { grid-template-columns: 1fr; }
+      .section { padding: 40px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="badge">⌚ + 💍 Apple Watch + Oura Ring Users</div>
+      <h1>Your Apple Health data is <span class="highlight">lying to you</span></h1>
+      <p class="subtitle">
+        Using both Apple Watch and Oura Ring? Your steps are doubled, calories are wrong, 
+        and workouts are duplicated. HealthSync detects and fixes the data chaos — so you can 
+        actually trust your health numbers.
+      </p>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSen9tOr0A6wt46GBZ6K2BqvkyByBCR-qV6DauK3Omv5BWdl7w/viewform" class="cta-button">
+        Get Early Access →
+      </a>
+      <p class="cta-note">Free for early adopters · No credit card required</p>
+    </section>
+
+    <!-- Problem -->
+    <section class="section">
+      <div class="section-label">The Problem</div>
+      <h2>Two great devices. One broken data layer.</h2>
+      <p>Apple Watch and Oura Ring both write to Apple Health — steps, calories, heart rate, workouts. 
+         Without proper configuration, the data collides. Most users never fix it.</p>
+
+      <div class="problem-grid">
+        <div class="problem-card">
+          <div class="problem-icon">📊</div>
+          <h3>Duplicated Workouts</h3>
+          <p>Both devices record the same workout separately. Apple Health shows two entries, inflating your 
+             totals and corrupting your fitness history.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">🔥</div>
+          <h3>Conflicting Calories</h3>
+          <p>Apple Watch says 362 calories. Oura says 529. Same basketball session. 
+             Neither number is trustworthy — and you have no way to know which is closer.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">🔋</div>
+          <h3>Battery Drain & Sync Chaos</h3>
+          <p>Duplicate data triggers excessive HealthKit background sync, measurably draining your 
+             iPhone battery. Oura's own support calls this a "known issue with no automated resolution."</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">📉</div>
+          <h3>Corrupted Long-Term Trends</h3>
+          <p>Months of health data — steps, calories, heart rate — are silently polluted. Your yearly 
+             trends, doctor-shared reports, and fitness baselines are all built on bad data.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-number">115M+</div>
+        <div class="stat-label">Apple Watch users</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">2.5M</div>
+        <div class="stat-label">Oura Ring users</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">0</div>
+        <div class="stat-label">Tools that fix this</div>
+      </div>
+    </div>
+
+    <!-- Quote -->
+    <div class="quote-section">
+      <p class="quote-text">Unidirectional data flow might be a good solution… but there's no automated resolution.</p>
+      <p class="quote-source">— Oura Support, responding to data duplication reports</p>
+    </div>
+
+    <!-- Solution -->
+    <section class="section">
+      <div class="section-label">The Solution</div>
+      <h2>HealthSync: Dual-Device Data Harmony</h2>
+      <p>A setup wizard that audits your Apple Health, detects conflicts between your Apple Watch 
+         and Oura Ring, and configures the optimal data priority for each metric — once.</p>
+      
+      <ul class="solution-list">
+        <li>
+          <div class="check">✓</div>
+          <div>
+            <h4>Smart Source Audit</h4>
+            <p>Scans your Apple Health data sources and identifies every conflict — duplicated steps, 
+               double-counted calories, overlapping heart rate streams.</p>
+          </div>
+        </li>
+        <li>
+          <div class="check">✓</div>
+          <div>
+            <h4>Optimal Priority Configuration</h4>
+            <p>Sets Oura as authoritative for sleep, HRV, and readiness. Apple Watch as authoritative 
+               for GPS, workouts, and ECG. Each data type gets the right source.</p>
+          </div>
+        </li>
+        <li>
+          <div class="check">✓</div>
+          <div>
+            <h4>One-Time Fix, Lasting Results</h4>
+            <p>Not a subscription you forget about. A one-time configuration that locks your data 
+               integrity in place — with a monthly audit to make sure nothing drifts.</p>
+          </div>
+        </li>
+        <li>
+          <div class="check">✓</div>
+          <div>
+            <h4>Data Integrity Report</h4>
+            <p>Get a clear before/after showing exactly what was wrong, what was fixed, and how 
+               your health data accuracy improved.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Who is this for -->
+    <section class="section">
+      <div class="section-label">Who This Is For</div>
+      <h2>You wear both. You know the pain.</h2>
+      <p>If you've ever opened Apple Health and wondered why your calorie count looks insane, 
+         or noticed the same workout logged twice, or just have a nagging feeling your data 
+         isn't right — this is for you.</p>
+      <p style="color: #d4d4d4; font-weight: 500;">You shouldn't need a CS degree to make two health devices 
+         play nice together.</p>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+      <h2>Be the first to fix your health data</h2>
+      <p>We're building HealthSync now. Join the early access list and be first in line when we launch.</p>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSen9tOr0A6wt46GBZ6K2BqvkyByBCR-qV6DauK3Omv5BWdl7w/viewform" class="cta-button">
+        Join Early Access →
+      </a>
+      <p class="cta-note">Takes 30 seconds · We'll only email you about launch</p>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="container">
+      © 2026 HealthSync · syncdevice.io
+    </div>
+  </footer>
+
+</body>
+</html>
